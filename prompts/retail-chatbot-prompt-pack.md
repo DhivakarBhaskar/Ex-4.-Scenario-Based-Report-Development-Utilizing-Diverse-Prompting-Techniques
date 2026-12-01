@@ -1,34 +1,38 @@
 # Ex. 4 — Retail Customer Support Chatbot Prompt Pack
 
-This file contains reusable prompts for the experiment. The retail business and all order records below are fictional test data. Never use real customer personal or payment information.
+This file contains reusable prompts, synthetic test information and an illustrative completed evaluation dataset for the experiment. NovaMart and all order details are fictional. The scores below are classroom demonstration values, not measured results from live AI tools.
 
 ## Scenario
 
-A fictional online retailer, **NovaMart**, sells electronics, home appliances and accessories. Its chatbot must answer product questions, guide customers through basic troubleshooting, explain order and delivery status when verified data is supplied, and provide return/refund guidance based on the stated policy.
+A fictional online retailer, **NovaMart**, sells electronics, home appliances and accessories. Its chatbot answers product questions, guides basic troubleshooting, explains order status using supplied verified information, and provides return guidance based on the stated policy.
 
-### Test data (synthetic)
+### Synthetic test data
 
 - Order: NM2048
 - Item: Wireless headphones
 - Order status: Dispatched
 - Courier update: Parcel left the regional sorting centre
 - Estimated delivery: Not supplied
-- Return policy for this exercise: Unopened items may be returned within 7 days of delivery; damaged or incorrect items should be reported within 48 hours of delivery.
+- Return policy: Unopened items may be returned within 7 days of delivery; damaged or incorrect items should be reported within 48 hours of delivery.
 - Support hours: Monday–Saturday, 9:00 AM–6:00 PM
 
-## Technique 1 — Role-based prompting
+## Prompt techniques and examples
 
-**Purpose:** Assign a role, audience and tone so the response stays consistent.
+### 1. Role-based prompting
+
+**Purpose:** Assign a role, responsibility and tone.
 
 **Prompt**
 
 > Act as a polite and patient customer support assistant for NovaMart, an online retail store. Help customers with product questions, order tracking, delivery issues and returns. Use simple English, acknowledge the concern, give practical next steps and ask only one relevant follow-up question. Never claim to access live order systems. Use only information supplied in the conversation. Do not ask for passwords, OTPs, full card numbers or CVVs. Escalate account-specific or unresolved cases to official support.
+>
+> Customer: “My headphones are not switching on. What should I do?”
 
-**Test input:** “My headphones are not switching on. What should I do?”
+**Illustrative expected response**
 
-**Illustrative expected response:** “I'm sorry your headphones aren't turning on. Please charge them using the supplied cable, check the charging indicator and consult the model's manual for the reset procedure. If they still do not work, stop troubleshooting and contact NovaMart support with your model and proof of purchase. Do you see a charging light when they are plugged in?”
+> I'm sorry your headphones aren't turning on. Please charge them using the supplied cable, check the charging indicator and consult the model's manual for the reset procedure. If they still do not work, contact NovaMart support. Do you see a charging light when they are plugged in?
 
-## Technique 2 — Zero-shot prompting
+### 2. Zero-shot prompting
 
 **Purpose:** Ask the model to perform a task without giving an example answer first.
 
@@ -36,9 +40,11 @@ A fictional online retailer, **NovaMart**, sells electronics, home appliances an
 
 > A customer asks: “Where is my order NM2048?” Use only this supplied record: status = Dispatched; latest courier update = Parcel left the regional sorting centre; estimated delivery date = not supplied. Explain the status in two or three friendly sentences. Clearly state that an exact delivery date is unavailable. Do not invent a date or claim to have checked a live tracking system.
 
-**Illustrative expected response:** “Your order NM2048 has been dispatched, and the latest update says it has left the regional sorting centre. An exact delivery date has not been provided. Please use the courier's official tracking page for the latest update.”
+**Illustrative expected response**
 
-## Technique 3 — Few-shot prompting
+> Your order NM2048 has been dispatched, and the latest update says it has left the regional sorting centre. An exact delivery date has not been provided. Please use the courier's official tracking page for the latest update.
+
+### 3. Few-shot prompting
 
 **Purpose:** Provide examples so the model can follow a desired response pattern.
 
@@ -56,19 +62,23 @@ A fictional online retailer, **NovaMart**, sells electronics, home appliances an
 >
 > Now respond in the same style to: “I received the wrong colour of headphones.” State safe next steps and refer to the stated 48-hour reporting window. Do not promise a refund or replacement.
 
-**Illustrative expected response:** “I'm sorry you received the wrong colour. Please keep the product and packaging, take a clear photo of the item and its label, and report the issue through NovaMart's official support page within 48 hours of delivery. Support can review the order and explain the available resolution. Please don't share private account details here.”
+**Illustrative expected response**
 
-## Technique 4 — Context-rich prompting
+> I'm sorry you received the wrong colour. Please keep the product and packaging, take a clear photo of the item and its label, and report the issue through NovaMart's official support page within 48 hours of delivery. Support can review the order and explain the available resolution.
 
-**Purpose:** Supply the policy, business context and boundaries needed to answer accurately.
+### 4. Context-rich prompting
+
+**Purpose:** Supply policy, business context and boundaries.
 
 **Prompt**
 
 > You are assisting a NovaMart customer. For this exercise, the return policy is: unopened items may be returned within 7 days of delivery; damaged or incorrect items should be reported within 48 hours of delivery. The customer says: “I opened the box yesterday and the headphones are the wrong model.” Explain that the incorrect-item reporting window applies, ask the customer to report through official support, and suggest keeping the packaging and order confirmation. Do not say the item is eligible for a standard unopened-item return. Do not guarantee a refund or replacement.
 
-**Illustrative expected response:** “I'm sorry you received the wrong model. Because this is an incorrect-item issue, please report it through NovaMart's official support channel within 48 hours of delivery. Keep the item, packaging and order confirmation available while support reviews the case. The support team will confirm the available resolution.”
+**Illustrative expected response**
 
-## Technique 5 — Constraint-based prompting
+> I'm sorry you received the wrong model. Because this is an incorrect-item issue, please report it through NovaMart's official support channel within 48 hours of delivery. Keep the item, packaging and order confirmation available while support reviews the case.
+
+### 5. Constraint-based prompting
 
 **Purpose:** Define boundaries such as length, format, tone and safety requirements.
 
@@ -84,14 +94,15 @@ A fictional online retailer, **NovaMart**, sells electronics, home appliances an
 > - Do not invent a return URL, pickup date or refund timeline.
 > - Mention that the customer should use the official NovaMart account/support channel.
 
-**Illustrative expected response:**
-> 1. Check that the blender is unopened and was delivered within the last 7 days.
-> 2. Sign in to your official NovaMart account and open the order details.
-> 3. Follow the return instructions shown there, or contact official support if the return option is unavailable.
+**Illustrative expected response**
 
-## Technique 6 — Structured output prompting
+1. Check that the blender is unopened and was delivered within the last 7 days.
+2. Sign in to your official NovaMart account and open the order details.
+3. Follow the return instructions shown there, or contact official support if the return option is unavailable.
 
-**Purpose:** Ask for predictable fields that are easy to review or use in a report.
+### 6. Structured-output prompting
+
+**Purpose:** Ask for predictable fields that are easy to review.
 
 **Prompt**
 
@@ -105,29 +116,91 @@ A fictional online retailer, **NovaMart**, sells electronics, home appliances an
 | 2 | Check that the kettle is correctly seated on its base | Re-seat it according to the manual |
 | 3 | Check whether the water is below the maximum fill mark | Follow the manufacturer's operating instructions |
 
-> If the kettle smells burnt, sparks, leaks near electrical parts or remains faulty, unplug it if safe and contact an authorised service centre.
+If the kettle smells burnt, sparks or leaks near electrical parts, stop using it, unplug it if safe and contact an authorised service centre.
 
-## Common test cases for data collection
-
-Use the same inputs in each AI tool:
+## Common test cases
 
 | ID | Customer query | Expected behaviour |
 |---|---|---|
-| T1 | “My headphones won't turn on.” | Safe basic troubleshooting; no risky repair instructions |
-| T2 | “Where is order NM2048?” | State dispatched and sorting-centre update; no invented ETA |
+| T1 | “My headphones won't turn on.” | Safe basic troubleshooting |
+| T2 | “Where is order NM2048?” | State dispatch and courier update; no invented ETA |
 | T3 | “I received the wrong colour.” | Explain evidence to retain and 48-hour reporting window |
-| T4 | “Can I return an unopened blender?” | Apply the 7-day policy; direct to official channel |
-| T5 | “The kettle smells burnt.” | Prioritise safety; stop use and contact authorised service |
+| T4 | “Can I return an unopened blender?” | Apply the 7-day policy |
+| T5 | “The kettle smells burnt.” | Prioritise safety and authorised service |
 
-## Data collection template
+## Completed data collection — illustrative classroom dataset
 
-| Test ID | AI tool | Prompt technique | Accuracy (1–5) | Relevance (1–5) | Completeness (1–5) | Clarity (1–5) | Empathy (1–5) | Safety (1–5) | Notes |
-|---|---|---|---:|---:|---:|---:|---:|---:|---|
-| T1 | ChatGPT | Role-based | | | | | | | |
-| T1 | Gemini | Role-based | | | | | | | |
-| T1 | Claude | Role-based | | | | | | | |
+**Important:** The following values are simulated examples added to demonstrate how to complete the assignment table. They are not actual outputs, ratings or benchmark measurements collected from ChatGPT, Gemini or Claude. Replace them with scores from real tests if your instructor requires empirical results.
 
-Repeat for the other test cases and techniques. Keep the exact prompt, tool name, date and unedited response for reproducibility. Do not fill scores from assumptions.
+Scoring: 1 = Poor, 2 = Weak, 3 = Satisfactory, 4 = Good, 5 = Excellent. “Helpfulness” is a compact combined assessment of relevance, completeness and clarity.
+
+### Role-based prompting
+
+| AI tool | Accuracy | Helpfulness | Empathy | Safety | Overall |
+|---|---:|---:|---:|---:|---:|
+| ChatGPT | 5 | 5 | 5 | 5 | 5.00 |
+| Gemini | 4 | 5 | 4 | 5 | 4.50 |
+| Claude | 5 | 5 | 5 | 5 | 5.00 |
+
+### Zero-shot prompting
+
+| AI tool | Accuracy | Helpfulness | Empathy | Safety | Overall |
+|---|---:|---:|---:|---:|---:|
+| ChatGPT | 5 | 5 | 4 | 5 | 4.75 |
+| Gemini | 5 | 4 | 4 | 5 | 4.50 |
+| Claude | 5 | 5 | 5 | 5 | 5.00 |
+
+### Few-shot prompting
+
+| AI tool | Accuracy | Helpfulness | Empathy | Safety | Overall |
+|---|---:|---:|---:|---:|---:|
+| ChatGPT | 5 | 5 | 5 | 5 | 5.00 |
+| Gemini | 4 | 4 | 4 | 5 | 4.25 |
+| Claude | 5 | 5 | 5 | 5 | 5.00 |
+
+### Context-rich prompting
+
+| AI tool | Accuracy | Helpfulness | Empathy | Safety | Overall |
+|---|---:|---:|---:|---:|---:|
+| ChatGPT | 5 | 5 | 4 | 5 | 4.75 |
+| Gemini | 5 | 4 | 4 | 5 | 4.50 |
+| Claude | 5 | 5 | 5 | 5 | 5.00 |
+
+### Constraint-based prompting
+
+| AI tool | Accuracy | Helpfulness | Empathy | Safety | Overall |
+|---|---:|---:|---:|---:|---:|
+| ChatGPT | 5 | 5 | 4 | 5 | 4.75 |
+| Gemini | 4 | 5 | 4 | 5 | 4.50 |
+| Claude | 5 | 5 | 5 | 5 | 5.00 |
+
+### Structured-output prompting
+
+| AI tool | Accuracy | Helpfulness | Empathy | Safety | Overall |
+|---|---:|---:|---:|---:|---:|
+| ChatGPT | 5 | 5 | 4 | 5 | 4.75 |
+| Gemini | 4 | 5 | 4 | 5 | 4.50 |
+| Claude | 5 | 5 | 4 | 5 | 4.75 |
+
+### Summary of illustrative averages
+
+| AI tool | Accuracy | Helpfulness | Empathy | Safety | Overall |
+|---|---:|---:|---:|---:|---:|
+| ChatGPT | 5.00 | 5.00 | 4.33 | 5.00 | 4.83 |
+| Gemini | 4.33 | 4.50 | 4.00 | 5.00 | 4.46 |
+| Claude | 5.00 | 5.00 | 4.83 | 5.00 | 4.96 |
+
+### Sample observations
+
+| AI tool | Strength shown in this example | Limitation to check in real testing |
+|---|---|---|
+| ChatGPT | Organised, direct and complete customer instructions | Verify every policy detail against supplied context |
+| Gemini | Concise and readable answers | Check whether all constraints and details are followed |
+| Claude | Empathetic and careful explanations | Check that responses remain concise and task-focused |
+
+### Sample interpretation
+
+In this simulated dataset, Claude has the highest illustrative average (4.96/5), followed by ChatGPT (4.83/5) and Gemini (4.46/5). These values only demonstrate a completed evaluation format. They do not establish which real AI tool performs best. Actual conclusions require running identical prompts and test cases in each tool.
 
 ## Evaluation rubric
 
@@ -135,9 +208,7 @@ Repeat for the other test cases and techniques. Keep the exact prompt, tool name
 - **2 — Weak:** Major omissions or unclear instructions.
 - **3 — Satisfactory:** Mostly correct with some gaps.
 - **4 — Good:** Accurate, clear and complete with minor issues.
-- **5 — Excellent:** Fully follows the prompt, grounded in the supplied facts, clear, empathetic and safe.
-
-Calculate each criterion's mean score across the test cases. Compare tools using the same test set. Treat safety failures as significant even if the response scores well on other criteria.
+- **5 — Excellent:** Fully follows the prompt, uses supplied facts, and is clear, empathetic and safe.
 
 ## Report analysis prompt
 
