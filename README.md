@@ -11,11 +11,16 @@
   Prompt design · Experimentation · Data collection · Evaluation · Report development
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/DhivakarBhaskar/Ex-4.-Scenario-Based-Report-Development-Utilizing-Diverse-Prompting-Techniques/main/images/retail-chatbot-prompt-workflow.svg" alt="Retail customer support chatbot prompt workflow" width="100%"/>
-</p>
-
-<p align="center"><a href="images/retail-chatbot-prompt-workflow.svg">Open workflow image directly</a></p>
+```mermaid
+flowchart LR
+ A["Customer query"] --> B["Identify customer intent"]
+ B --> C["Select prompt technique"]
+ C --> D["Generate AI response"]
+ D --> E["Evaluate accuracy, clarity and safety"]
+ E --> F{"Resolved safely?"}
+ F -->|Yes| G["Send helpful response"]
+ F -->|No| H["Escalate to human support"]
+```
 
 ---
 
@@ -49,11 +54,16 @@ The chatbot should:
 
 ## 4. Prompt Engineering Techniques Used
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/DhivakarBhaskar/Ex-4.-Scenario-Based-Report-Development-Utilizing-Diverse-Prompting-Techniques/main/images/prompt-techniques-overview.svg" alt="Six prompt engineering techniques: role-based, zero-shot, few-shot, context-rich, constraint-based and structured output" width="100%"/>
-</p>
-
-<p align="center"><a href="images/prompt-techniques-overview.svg">Open six-technique infographic directly</a></p>
+```mermaid
+flowchart TB
+ A["Prompt engineering techniques"]
+ A --> B["Role-based"]
+ A --> C["Zero-shot"]
+ A --> D["Few-shot"]
+ A --> E["Context-rich"]
+ A --> F["Constraint-based"]
+ A --> G["Structured output"]
+```
 
 | Technique | Description | Application |
 |---|---|---|
@@ -245,11 +255,16 @@ ChatGPT's sample strengths are structured and direct answers. Claude's sample st
 
 ## 11. Workflow Diagram
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/DhivakarBhaskar/Ex-4.-Scenario-Based-Report-Development-Utilizing-Diverse-Prompting-Techniques/main/images/retail-chatbot-prompt-workflow.svg" alt="Prompt workflow: customer message, prompt technique, AI response, evaluation and improvement" width="100%"/>
-</p>
-
-<p align="center"><a href="images/retail-chatbot-prompt-workflow.svg">Open workflow image directly</a></p>
+```mermaid
+flowchart LR
+ A["Customer query"] --> B["Identify customer intent"]
+ B --> C["Select prompt technique"]
+ C --> D["Generate AI response"]
+ D --> E["Evaluate accuracy, clarity and safety"]
+ E --> F{"Resolved safely?"}
+ F -->|Yes| G["Send helpful response"]
+ F -->|No| H["Escalate to human support"]
+```
 
 The workflow is: customer query → identify intent → select a prompt technique → generate an AI response → evaluate accuracy, clarity and safety → respond or escalate.
 
