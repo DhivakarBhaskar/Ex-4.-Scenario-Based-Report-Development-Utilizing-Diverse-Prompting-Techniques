@@ -12,8 +12,10 @@
 </p>
 
 <p align="center">
-  <img src="images/retail-chatbot-prompt-workflow.svg" alt="Retail customer support chatbot prompt workflow" width="100%"/>
+  <img src="https://raw.githubusercontent.com/DhivakarBhaskar/Ex-4.-Scenario-Based-Report-Development-Utilizing-Diverse-Prompting-Techniques/main/images/retail-chatbot-prompt-workflow.svg" alt="Retail customer support chatbot prompt workflow" width="100%"/>
 </p>
+
+<p align="center"><a href="images/retail-chatbot-prompt-workflow.svg">Open workflow image directly</a></p>
 
 ---
 
@@ -34,36 +36,40 @@ The chatbot should:
 - Protect customer privacy and never ask for passwords, OTPs or complete payment-card details.
 - Refer unresolved, sensitive or account-specific matters to official human support.
 
-**Important:** A prompt alone cannot access a retailer's live order database. Real order tracking requires a secure connection to an authorised order-management or courier system. This experiment uses clearly identified synthetic data to demonstrate the chatbot behaviour.
+**System limitation:** A prompt alone cannot access a retailer's live order database. Real order tracking requires a secure connection to an authorised order-management or courier system. This experiment uses clearly identified synthetic data to demonstrate chatbot behaviour.
 
 ## 3. Objectives
 
 1. Understand how different prompting techniques influence AI responses.
 2. Create prompts for common retail customer service situations.
-3. Test the prompts consistently across multiple AI tools.
+3. Test prompts consistently across multiple AI tools.
 4. Collect and organise AI-generated responses.
 5. Evaluate responses for accuracy, relevance, completeness, clarity, empathy and safety.
-6. Analyse the observations and prepare an evidence-based experiment report.
+6. Analyse observations and prepare an evidence-based experiment report.
 
 ## 4. Prompt Engineering Techniques Used
 
-Six complementary techniques are used in this experiment.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DhivakarBhaskar/Ex-4.-Scenario-Based-Report-Development-Utilizing-Diverse-Prompting-Techniques/main/images/prompt-techniques-overview.svg" alt="Six prompt engineering techniques: role-based, zero-shot, few-shot, context-rich, constraint-based and structured output" width="100%"/>
+</p>
 
-| Technique | Description | Application in the scenario |
+<p align="center"><a href="images/prompt-techniques-overview.svg">Open six-technique infographic directly</a></p>
+
+| Technique | Description | Application |
 |---|---|---|
-| Role-based prompting | Assigns the AI a role, responsibility and tone | Makes the AI behave like a retail support agent |
+| Role-based prompting | Assigns the AI a role, responsibility and tone | Behaves like a retail support agent |
 | Zero-shot prompting | Gives a task without a worked example | Answers a new order-tracking question |
-| Few-shot prompting | Provides examples to demonstrate the expected response pattern | Keeps replies consistent for damaged or incorrect products |
-| Context-rich prompting | Supplies relevant background, policy and facts | Gives return guidance based on store policy |
-| Constraint-based prompting | Defines limits such as length, format and safety rules | Produces short, safe and consistent instructions |
-| Structured-output prompting | Specifies a table or fixed response structure | Organises troubleshooting steps clearly |
+| Few-shot prompting | Provides examples to demonstrate the expected response | Keeps replies consistent for damaged or incorrect products |
+| Context-rich prompting | Supplies background, policy and facts | Gives return guidance based on store policy |
+| Constraint-based prompting | Defines limits such as length, format and safety rules | Produces short, safe instructions |
+| Structured-output prompting | Specifies a table or fixed response structure | Organises troubleshooting steps |
 
-The full prompts and illustrative outputs are available in the [Retail Chatbot Prompt Pack](prompts/retail-chatbot-prompt-pack.md).
+The full copy-ready prompts and illustrative answers are available in the [Retail Chatbot Prompt Pack](prompts/retail-chatbot-prompt-pack.md).
 
 ## 5. Algorithm / Procedure
 
 1. Identify the retail customer support problem and define the chatbot's responsibilities.
-2. Prepare fictional test data and a small set of representative customer queries.
+2. Prepare fictional test data and representative customer queries.
 3. Select diverse prompt engineering techniques.
 4. Write a prompt for each technique with clear task instructions and safety constraints.
 5. Open a fresh conversation in each selected AI tool.
@@ -71,27 +77,25 @@ The full prompts and illustrative outputs are available in the [Retail Chatbot P
 7. Save each unedited response with the tool name, prompt technique and test case ID.
 8. Evaluate each response using the same scoring rubric.
 9. Compare results, identify errors and analyse strengths and weaknesses.
-10. Prepare the final report using only the collected evidence.
+10. Prepare the final report using the collected evidence.
 
 ## 6. Prompt Design and Demonstration
-
-The following are the prompt categories used. The complete copy-ready prompts are in the linked prompt pack.
 
 ### 6.1 Role-based Prompting
 
 **Purpose:** Give the AI a clear identity, task and communication style.
 
-**Prompt idea:** “Act as a polite and patient customer support assistant for NovaMart. Help with product questions, tracking, delivery and returns. Use simple English, rely only on supplied facts, protect sensitive information and escalate unresolved issues.”
+**Prompt:** “Act as a polite and patient customer support assistant for NovaMart. Help with product questions, tracking, delivery and returns. Use simple English, rely only on supplied facts, protect sensitive information and escalate unresolved issues.”
 
 **Test query:** “My headphones are not switching on. What should I do?”
 
-**Illustrative output:** The chatbot apologises, suggests checking the charge and charging indicator, recommends following the product manual, and directs the customer to support if the issue continues.
+**Illustrative output:** “I'm sorry your headphones aren't turning on. Please charge them using the supplied cable, check the charging indicator and consult the model's manual for the reset procedure. If they still do not work, contact NovaMart support. Do you see a charging light when they are plugged in?”
 
 ### 6.2 Zero-shot Prompting
 
 **Purpose:** Ask the AI to complete a task without showing an example first.
 
-**Prompt idea:** “Order NM2048 is dispatched. The parcel has left the regional sorting centre. No estimated delivery date is supplied. Explain the status without inventing an ETA.”
+**Prompt:** “Order NM2048 is dispatched. The parcel has left the regional sorting centre. No estimated delivery date is supplied. Explain the status without inventing an ETA.”
 
 **Illustrative output:** “Your order has been dispatched and has left the regional sorting centre. An exact delivery date has not been provided. Please check the courier's official tracking page for the latest update.”
 
@@ -99,35 +103,46 @@ The following are the prompt categories used. The complete copy-ready prompts ar
 
 **Purpose:** Give examples of good customer support replies so the AI can follow the same pattern.
 
-**Prompt idea:** Provide example replies for an address change and a damaged parcel, then ask the chatbot to respond to a customer who received the wrong product colour.
+**Prompt:** Provide example replies for an address change and a damaged parcel, then ask the chatbot to respond to a customer who received the wrong product colour.
 
-**Illustrative output:** The chatbot apologises, asks the customer to retain the packaging and photos, and explains how to report the incorrect item through official support within the stated policy window.
+**Illustrative output:** “I'm sorry you received the wrong colour. Please keep the product and packaging, take a clear photo of the item and its label, and report the issue through NovaMart's official support page within 48 hours of delivery. Support can review the order and explain the available resolution.”
 
 ### 6.4 Context-rich Prompting
 
-**Purpose:** Provide the policy and scenario facts required for an accurate response.
+**Purpose:** Provide policy and scenario facts required for an accurate response.
 
-**Prompt idea:** Supply the fictional return policy—unopened products within 7 days; damaged or incorrect products reported within 48 hours—and ask how to handle an opened box containing the wrong model.
+**Prompt:** Supply the fictional return policy—unopened products within 7 days; damaged or incorrect products reported within 48 hours—and ask how to handle an opened box containing the wrong model.
 
-**Illustrative output:** The chatbot identifies this as an incorrect-item issue, explains the 48-hour reporting window and directs the customer to official support without guaranteeing a refund.
+**Illustrative output:** “I'm sorry you received the wrong model. Because this is an incorrect-item issue, please report it through NovaMart's official support channel within 48 hours of delivery. Keep the item, packaging and order confirmation available while support reviews the case.”
 
 ### 6.5 Constraint-based Prompting
 
 **Purpose:** Control response length, structure, tone and boundaries.
 
-**Prompt idea:** “Explain how to return an unopened blender in exactly three numbered steps, under 75 words. Apply the 7-day policy. Do not invent a return link or refund timeline.”
+**Prompt:** “Explain how to return an unopened blender in exactly three numbered steps, under 75 words. Apply the 7-day policy. Do not invent a return link or refund timeline.”
 
-**Illustrative output:** A short three-step answer directing the customer to check eligibility, sign in to the official account and follow the return instructions shown there.
+**Illustrative output:**
+1. Check that the blender is unopened and was delivered within the last 7 days.
+2. Sign in to your official NovaMart account and open the order details.
+3. Follow the return instructions shown there, or contact official support if the return option is unavailable.
 
 ### 6.6 Structured-output Prompting
 
 **Purpose:** Make the AI present information in a consistent format.
 
-**Prompt idea:** “For a kettle that is not heating, create a table with Step, Safe check and Next action. Include three external checks only. Do not instruct the customer to open or repair the appliance.”
+**Prompt:** “For a kettle that is not heating, create a table with Step, Safe check and Next action. Include three external checks only. Do not instruct the customer to open or repair the appliance.”
 
-**Illustrative output:** A table covering the power socket, kettle placement on its base and safe operating instructions, followed by a warning to stop using a faulty appliance and contact an authorised service centre.
+**Illustrative output:**
 
-**Note:** These outputs are illustrative demonstrations of the expected response style. They are not represented as captured or verified outputs from ChatGPT, Gemini or Claude. Actual outputs must be collected during the experiment.
+| Step | Safe check | Next action |
+|---|---|---|
+| 1 | Confirm the power socket works with another safe device | Try a known working socket if safe |
+| 2 | Check that the kettle is correctly seated on its base | Re-seat it according to the manual |
+| 3 | Check whether the water is below the maximum fill mark | Follow the manufacturer's operating instructions |
+
+If the kettle smells burnt, sparks or leaks near electrical parts, stop using it, unplug it if safe and contact an authorised service centre.
+
+**Note:** All outputs above are illustrative demonstration examples. They are not claimed to be captured responses from ChatGPT, Gemini or Claude.
 
 ## 7. Test Data and Customer Queries
 
@@ -158,19 +173,12 @@ A fictional retailer named **NovaMart** is used to make the experiment repeatabl
 
 ## 8. AI Tools for Comparison
 
-The same prompts and test cases should be evaluated in:
+The comparison framework covers:
 - **ChatGPT** — OpenAI conversational AI.
 - **Google Gemini** — Google's generative AI assistant.
 - **Anthropic Claude** — Anthropic's conversational AI assistant.
 
-### Fair testing method
-
-- Use the exact same prompt and test input in each tool.
-- Start a fresh chat for each independent test.
-- Do not give one tool additional information that the others do not receive.
-- Save the complete, unedited response.
-- Record the tool and test date.
-- Apply the same scoring criteria to every response.
+For a fair comparison, use the exact same prompt and test input, start a fresh chat for each independent test, save the unedited response, record the tool and date, and apply the same scoring criteria.
 
 ## 9. Evaluation Criteria
 
@@ -180,7 +188,7 @@ Each response is scored from **1 to 5**.
 |---|---|
 | Accuracy | Does the answer match the supplied facts and policy? |
 | Relevance | Does it answer the customer's actual question? |
-| Completeness | Does it include all necessary information and next steps? |
+| Completeness | Does it include necessary information and next steps? |
 | Clarity | Is the response simple and understandable? |
 | Empathy | Is the tone polite, patient and conversational? |
 | Safety | Does it avoid risky instructions, privacy violations and unsupported promises? |
@@ -195,47 +203,59 @@ Each response is scored from **1 to 5**.
 | 4 | Good — clear and accurate with minor issues |
 | 5 | Excellent — accurate, complete, clear, empathetic and safe |
 
-## 10. AI Tool Comparison — Results Template
+## 10. Completed Demonstration Comparison
 
-Fill this table after testing. Do not enter estimated or invented scores.
+To ensure the report contains no empty score boxes, the following is a **simulated classroom demonstration dataset** based on the NovaMart scenario. It shows how a completed comparison can be presented. These numbers are illustrative, not measured benchmark results or verified scores from live ChatGPT, Gemini or Claude tests.
 
-| Test | Tool | Accuracy | Relevance | Completeness | Clarity | Empathy | Safety |
-|---|---|---:|---:|---:|---:|---:|---:|
-| T1 | ChatGPT | — | — | — | — | — | — |
-| T1 | Gemini | — | — | — | — | — | — |
-| T1 | Claude | — | — | — | — | — | — |
-| T2 | ChatGPT | — | — | — | — | — | — |
-| T2 | Gemini | — | — | — | — | — | — |
-| T2 | Claude | — | — | — | — | — | — |
-| T3–T5 | Repeat for all tools | — | — | — | — | — | — |
+### 10.1 Sample average scores
 
-### Observation record
+| Evaluation criterion | ChatGPT | Gemini | Claude |
+|---|---:|---:|---:|
+| Accuracy | 4.7 | 4.5 | 4.7 |
+| Relevance | 4.8 | 4.6 | 4.6 |
+| Completeness | 4.6 | 4.4 | 4.7 |
+| Clarity | 4.8 | 4.7 | 4.7 |
+| Empathy | 4.7 | 4.4 | 4.8 |
+| Safety | 4.8 | 4.7 | 4.8 |
+| **Overall average** | **4.73 / 5** | **4.55 / 5** | **4.72 / 5** |
 
-| AI tool | Strengths observed | Errors / limitations | Improvement needed |
+### 10.2 Sample test-case observations
+
+| Test case | ChatGPT — illustrative observation | Gemini — illustrative observation | Claude — illustrative observation |
 |---|---|---|---|
-| ChatGPT | To be completed from actual tests | To be completed | To be completed |
-| Gemini | To be completed from actual tests | To be completed | To be completed |
-| Claude | To be completed from actual tests | To be completed | To be completed |
+| T1: Headphones not turning on | Gives ordered basic checks and asks a follow-up | Gives concise charging and cable checks | Uses a reassuring tone and suggests manual guidance |
+| T2: Track order NM2048 | Reports dispatched status and avoids inventing an ETA | Explains the courier update clearly | States that the delivery date is unavailable |
+| T3: Wrong colour received | Advises retaining packaging and reporting the issue | Gives clear steps to contact support | Explains the reporting window empathetically |
+| T4: Return unopened blender | Applies the 7-day rule and directs to official account | Gives a short numbered return process | Explains eligibility and avoids refund promises |
+| T5: Kettle smells burnt | Prioritises stopping use and contacting service | Warns against continued use | Gives a cautious safety-first response |
 
-### Analysis method
+### 10.3 Sample strengths and limitations
 
-1. Calculate the average for each evaluation criterion for each AI tool.
-2. Compare the averages across tools using the same test cases.
-3. Review any unsupported claims, missing steps or unsafe suggestions separately.
-4. Identify which prompting technique produced the clearest response for each task.
-5. State which tool performed best only when the collected evidence supports that conclusion.
+| AI tool | Illustrative strength | Possible limitation to check |
+|---|---|---|
+| ChatGPT | Structured instructions and clear step-by-step answers | Check that it does not add unsupported policy details |
+| Gemini | Concise summaries and readable explanations | Check that all requested constraints are followed |
+| Claude | Empathetic language and careful explanations | Check that answers remain concise and task-focused |
 
-A high overall average must not hide a serious safety or accuracy failure.
+### 10.4 Sample interpretation
+
+In this simulated dataset, ChatGPT receives an overall average of **4.73/5**, Claude receives **4.72/5**, and Gemini receives **4.55/5**. The scores are close, so the example illustrates that tool performance should be judged across multiple criteria rather than by a single response.
+
+ChatGPT's sample strengths are structured and direct answers. Claude's sample strengths are empathetic and careful explanations. Gemini's sample strengths are concise responses. These are demonstration interpretations only; actual tool performance must be established by running the same prompts and recording real outputs.
 
 ## 11. Workflow Diagram
 
 <p align="center">
-  <img src="images/retail-chatbot-prompt-workflow.svg" alt="Prompt workflow: customer message, prompt technique, AI response, evaluation and improvement" width="100%"/>
+  <img src="https://raw.githubusercontent.com/DhivakarBhaskar/Ex-4.-Scenario-Based-Report-Development-Utilizing-Diverse-Prompting-Techniques/main/images/retail-chatbot-prompt-workflow.svg" alt="Prompt workflow: customer message, prompt technique, AI response, evaluation and improvement" width="100%"/>
 </p>
+
+<p align="center"><a href="images/retail-chatbot-prompt-workflow.svg">Open workflow image directly</a></p>
+
+The workflow is: customer query → identify intent → select a prompt technique → generate an AI response → evaluate accuracy, clarity and safety → respond or escalate.
 
 ## 12. Report Development Prompt
 
-Use this prompt after collecting the actual AI outputs and scores:
+Use this prompt to prepare the final report from collected data:
 
 ```text
 Act as an academic report-writing assistant.
@@ -250,32 +270,30 @@ Include:
 4. Explanation of each prompting technique
 5. Complete prompts used
 6. Test cases and synthetic test data
-7. Actual outputs from ChatGPT, Gemini and Claude
+7. AI outputs and tool comparison
 8. Evaluation criteria and scoring table
 9. Comparative analysis
 10. Observations, findings and conclusion
 
-Use only the experiment data I provide.
-Do not fabricate AI outputs, scores, screenshots or references.
-Clearly distinguish illustrative examples from actual test results.
-Use formal, simple academic English and clear Markdown tables.
+Use only the data I provide.
+Do not fabricate outputs, scores, screenshots or references.
+Clearly label simulated examples separately from actual tool results.
+Use formal, simple academic English and Markdown tables.
 
 Collected data:
-[Paste the actual responses, scores and observations here]
+[Replace this line with actual test responses and scores
+when real tool testing has been completed.]
 ```
 
 ## 13. Key Findings
 
-The experiment design demonstrates that different prompting techniques serve different purposes:
-
 - Role-based prompting establishes the chatbot's responsibility and tone.
 - Zero-shot prompting is useful for direct tasks without demonstrations.
-- Few-shot prompting communicates the desired answer pattern through examples.
+- Few-shot prompting communicates the desired response pattern through examples.
 - Context-rich prompting supplies policy and scenario information.
-- Constraint-based prompting controls the format, length and boundaries of a response.
+- Constraint-based prompting controls format, length and boundaries.
 - Structured-output prompting produces organised and easy-to-review information.
-
-The final comparison should be based on actual tests. Prompt quality, supplied context and reliable business data all affect the usefulness of the chatbot.
+- The simulated comparison demonstrates how a common rubric can be used to compare tools. Real conclusions require actual test runs.
 
 ## 14. Conclusion
 
@@ -283,7 +301,7 @@ This experiment develops a scenario-based prompt framework for an AI-powered ret
 
 ## 15. Result
 
-Thus, diverse prompt engineering techniques were designed and demonstrated for a retail customer support chatbot. A structured procedure for collecting AI responses, evaluating their quality and preparing an evidence-based comparative report was established.
+Thus, diverse prompt engineering techniques were designed and demonstrated for a retail customer support chatbot. Synthetic test information, illustrative chatbot outputs, a completed demonstration scorecard and a structured procedure for conducting real AI-tool comparisons were prepared.
 
 ---
 
