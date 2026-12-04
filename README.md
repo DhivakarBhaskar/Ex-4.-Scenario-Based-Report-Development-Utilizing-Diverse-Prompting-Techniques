@@ -11,16 +11,9 @@
   Prompt design · Experimentation · Data collection · Evaluation · Report development
 </p>
 
-```mermaid
-flowchart LR
- A["Customer query"] --> B["Identify customer intent"]
- B --> C["Select prompt technique"]
- C --> D["Generate AI response"]
- D --> E["Evaluate accuracy, clarity and safety"]
- E --> F{"Resolved safely?"}
- F -->|Yes| G["Send helpful response"]
- F -->|No| H["Escalate to human support"]
-```
+![Retail chatbot workflow](images/retail-chatbot-prompt-workflow.svg)
+
+<sub>Figure 1. Customer query handling and safe escalation workflow.</sub>
 
 ---
 
@@ -54,16 +47,9 @@ The chatbot should:
 
 ## 4. Prompt Engineering Techniques Used
 
-```mermaid
-flowchart TB
- A["Prompt engineering techniques"]
- A --> B["Role-based"]
- A --> C["Zero-shot"]
- A --> D["Few-shot"]
- A --> E["Context-rich"]
- A --> F["Constraint-based"]
- A --> G["Structured output"]
-```
+![Prompt engineering techniques overview](images/prompt-techniques-overview.svg)
+
+<sub>Figure 2. Six prompting techniques explored in this experiment.</sub>
 
 | Technique | Description | Application |
 |---|---|---|
@@ -74,7 +60,7 @@ flowchart TB
 | Constraint-based prompting | Defines limits such as length, format and safety rules | Produces short, safe instructions |
 | Structured-output prompting | Specifies a table or fixed response structure | Organises troubleshooting steps |
 
-The full copy-ready prompts and illustrative answers are available in the [Retail Chatbot Prompt Pack](prompts/retail-chatbot-prompt-pack.md).
+The full copy-ready prompts, illustrative answers, test cases and a separate compact sample scorecard are available in the [Retail Chatbot Prompt Pack](prompts/retail-chatbot-prompt-pack.md).
 
 ## 5. Algorithm / Procedure
 
@@ -90,6 +76,8 @@ The full copy-ready prompts and illustrative answers are available in the [Retai
 10. Prepare the final report using the collected evidence.
 
 ## 6. Prompt Design and Demonstration
+
+Each example below is an illustrative expected response, not a captured output from a live AI platform. The complete prompts are also provided in the [prompt pack](prompts/retail-chatbot-prompt-pack.md).
 
 ### 6.1 Role-based Prompting
 
@@ -188,7 +176,7 @@ The comparison framework covers:
 - **Google Gemini** — Google's generative AI assistant.
 - **Anthropic Claude** — Anthropic's conversational AI assistant.
 
-For a fair comparison, use the exact same prompt and test input, start a fresh chat for each independent test, save the unedited response, record the tool and date, and apply the same scoring criteria.
+For a fair comparison, use the exact same prompt and test input, start a fresh chat for each independent test, save the unedited response, record the tool name and test date, and apply the same scoring rubric. Do not mix scores from different rubrics. The linked prompt pack includes a separate compact four-category sample scorecard; its averages should not be compared directly with the six-category table in this README.
 
 ## 9. Evaluation Criteria
 
@@ -213,11 +201,11 @@ Each response is scored from **1 to 5**.
 | 4 | Good — clear and accurate with minor issues |
 | 5 | Excellent — accurate, complete, clear, empathetic and safe |
 
-## 10. Completed Demonstration Comparison
+## 10. Demonstration Comparison (Simulated Data)
 
-To ensure the report contains no empty score boxes, the following is a **simulated classroom demonstration dataset** based on the NovaMart scenario. It shows how a completed comparison can be presented. These numbers are illustrative, not measured benchmark results or verified scores from live ChatGPT, Gemini or Claude tests.
+The tables below contain a **pre-filled simulated classroom dataset** so the report demonstrates how to present a comparison. The scores and observations are illustrative values created for this assignment; they were not collected by running live tests in ChatGPT, Gemini or Claude. Do not describe them as experimental findings. Replace them with recorded results if empirical testing is required.
 
-### 10.1 Sample average scores
+#### 10.1 Sample average scores
 
 | Evaluation criterion | ChatGPT | Gemini | Claude |
 |---|---:|---:|---:|
@@ -255,18 +243,7 @@ ChatGPT's sample strengths are structured and direct answers. Claude's sample st
 
 ## 11. Workflow Diagram
 
-```mermaid
-flowchart LR
- A["Customer query"] --> B["Identify customer intent"]
- B --> C["Select prompt technique"]
- C --> D["Generate AI response"]
- D --> E["Evaluate accuracy, clarity and safety"]
- E --> F{"Resolved safely?"}
- F -->|Yes| G["Send helpful response"]
- F -->|No| H["Escalate to human support"]
-```
-
-The workflow is: customer query → identify intent → select a prompt technique → generate an AI response → evaluate accuracy, clarity and safety → respond or escalate.
+The workflow is shown in Figure 1 above: identify the customer intent, select an appropriate prompting technique, generate a response, evaluate it, and either answer or escalate safely.
 
 ## 12. Report Development Prompt
 
@@ -316,7 +293,7 @@ This experiment develops a scenario-based prompt framework for an AI-powered ret
 
 ## 15. Result
 
-Thus, diverse prompt engineering techniques were designed and demonstrated for a retail customer support chatbot. Synthetic test information, illustrative chatbot outputs, a completed demonstration scorecard and a structured procedure for conducting real AI-tool comparisons were prepared.
+Thus, six diverse prompt engineering techniques were designed and demonstrated for a fictional retail customer support chatbot. Synthetic test information, illustrative responses, a clearly labelled simulated scorecard and a repeatable procedure for conducting a fair comparison of AI tools were prepared. No live-model benchmark is claimed in this report.
 
 ---
 
