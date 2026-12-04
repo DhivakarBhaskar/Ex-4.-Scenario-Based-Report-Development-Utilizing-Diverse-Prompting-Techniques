@@ -1,6 +1,6 @@
 # Ex. 4 — Retail Customer Support Chatbot Prompt Pack
 
-This file contains reusable prompts, synthetic test information and an illustrative completed evaluation dataset for the experiment. NovaMart and all order details are fictional. The scores below are classroom demonstration values, not measured results from live AI tools.
+This file contains reusable prompts, synthetic test information and a simulated evaluation example for the experiment. NovaMart and all order details are fictional. The scores below are classroom demonstration values, not measured results from live AI tools.
 
 ## Scenario
 
@@ -128,9 +128,9 @@ If the kettle smells burnt, sparks or leaks near electrical parts, stop using it
 | T4 | “Can I return an unopened blender?” | Apply the 7-day policy |
 | T5 | “The kettle smells burnt.” | Prioritise safety and authorised service |
 
-## Completed data collection — illustrative classroom dataset
+## Illustrative evaluation dataset (simulated classroom example)
 
-**Important:** The following values are simulated examples added to demonstrate how to complete the assignment table. They are not actual outputs, ratings or benchmark measurements collected from ChatGPT, Gemini or Claude. Replace them with scores from real tests if your instructor requires empirical results.
+**Important:** The following values are simulated examples added to demonstrate how to fill an evaluation table. They are not actual outputs, ratings or benchmark measurements collected from ChatGPT, Gemini or Claude. Replace them with scores from real tests if empirical results are required. This prompt pack uses a compact four-category rubric (Accuracy, Helpfulness, Empathy and Safety); Helpfulness combines relevance, completeness and clarity. It is intentionally different from the six-category rubric in the main README, so the two sets of averages must not be merged or compared directly.
 
 Scoring: 1 = Poor, 2 = Weak, 3 = Satisfactory, 4 = Good, 5 = Excellent. “Helpfulness” is a compact combined assessment of relevance, completeness and clarity.
 
@@ -183,6 +183,8 @@ Scoring: 1 = Poor, 2 = Weak, 3 = Satisfactory, 4 = Good, 5 = Excellent. “Helpf
 | Claude | 5 | 5 | 4 | 5 | 4.75 |
 
 ### Summary of illustrative averages
+
+Each overall score is the arithmetic mean of the four category scores for that tool, averaged across the six prompt techniques. Values are rounded to two decimal places.
 
 | AI tool | Accuracy | Helpfulness | Empathy | Safety | Overall |
 |---|---:|---:|---:|---:|---:|
